@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hledger Manager</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="journal-selector">
+            <label for="journal-select">Journal:</label>
+            <select id="journal-select"></select>
+            <button id="browse-journal-btn">Browse...</button>
+            <span id="journal-path"></span>
+        </div>
+        <nav class="top-nav">
+            <a href="#" id="nav-dashboard" class="nav-link active" data-page="dashboard">Dashboard</a>
+            <a href="#" id="nav-history" class="nav-link" data-page="history">History</a>
+            <a href="#" id="nav-accounts" class="nav-link" data-page="accounts">Chart of Accounts</a>
+            <a href="#" class="nav-link" data-report="balance">Balance</a>
+            <a href="#" class="nav-link" data-report="income-expenses">Income/Exp</a>
+            <a href="#" class="nav-link" data-report="monthly">Monthly</a>
+            <a href="#" class="nav-link" data-report="net-worth">Net Worth</a>
+            <a href="#" class="nav-link" data-report="cashflow">Cashflow</a>
+            <a href="#" id="nav-setup" class="nav-link" data-page="setup">Setup</a>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <!-- Entry Form (always visible) -->
+        <section class="entry-form" id="entry-form">
+            <form id="transaction-form" autocomplete="off">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="currency">Currency</label>
+                        <select id="currency" tabindex="10">
+                            <option value="USD" selected>USD</option>
+                            <option value="JPY">JPY</option>
+                            <option value="EUR">EUR</option>
+                            <option value="GBP">GBP</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount</label>
+                        <input type="number" id="amount" step="0.01" placeholder="0.00" required tabindex="11">
+                    </div>
+                    <div class="form-group fuzzy-group">
+                        <label for="to-account">To</label>
+                        <input type="text" id="to-account" placeholder="Account" required tabindex="12">
+                        <div class="fuzzy-dropdown" id="to-dropdown"></div>
+                    </div>
+                    <div class="form-group fuzzy-group">
+                        <label for="from-account">From</label>
+                        <input type="text" id="from-account" placeholder="Account" required tabindex="13">
+                        <div class="fuzzy-dropdown" id="from-dropdown"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Notes</label>
+                        <input type="text" id="notes" placeholder="Description" tabindex="14">
+                    </div>
+                    <div class="form-group date-group">
+                        <label for="date">Date</label>
+                        <div class="date-highlight-wrap" id="date-wrap">
+                            <input type="text" id="date" class="custom-date" tabindex="15">
+                            <div class="date-segments" id="date-segments">
+                                <span class="seg seg-year" data-part="year">YYYY</span>
+                                <span class="seg-sep">-</span>
+                                <span class="seg seg-month" data-part="month">MM</span>
+                                <span class="seg-sep">-</span>
+                                <span class="seg seg-day" data-part="day">DD</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="txn-id">ID</label>
+                        <input type="text" id="txn-id" tabindex="16">
+                    </div>
+                    <div class="form-group submit-group">
+                        <button type="submit" id="submit-btn" tabindex="17">Add Entry</button>
+                    </div>
+                </div>
+            </form>
+            <div id="status-message"></div>
+        </section>
+
+        <!-- Dashboard View -->
+        <section class="view-section" id="view-dashboard">
+            <section class="recent-transactions">
+                <h2>Recent Transactions</h2>
+                <div class="txn-table-wrapper">
+                    <table class="txn-table" id="recent-table">
+                        <thead>
+                            <tr>
+                                <th data-sort="date">Date</th>
+                                <th data-sort="id">ID</th>
+                                <th data-sort="description">Description</th>
+                                <th data-sort="to">To</th>
+                                <th data-sort="from">From</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recent-tbody"></tbody>
+                    </table>
+                </div>
+                <div class="see-more-bar">
+                    <button id="see-more-btn">See More...</button>
+                </div>
+            </section>
+            <section class="report-display" id="report-display">
+                <h2 id="report-title">Dashboard</h2>
+                <div class="charts-grid">
+                    <div class="chart-container">
+                        <canvas id="balance-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cashflow-chart"></canvas>
+                    </div>
+                </div>
+                <pre id="report-text"></pre>
+            </section>
+        </section>
+
+        <!-- History View -->
+        <section class="view-section hidden" id="view-history">
+            <section class="history-controls">
+                <div class="timeframe-nav">
+                    <div class="timeframe-buttons">
+                        <button class="tf-btn active" data-timeframe="month">Month</button>
+                        <button class="tf-btn" data-timeframe="year">Year</button>
+                        <button class="tf-btn" data-timeframe="5year">5 Years</button>
+                        <button class="tf-btn" data-timeframe="lifetime">Lifetime</button>
+                        <button class="tf-btn" data-timeframe="custom">Custom</button>
+                    </div>
+                    <div class="timeframe-center">
+                        <button id="tf-prev" class="tf-arrow" title="Previous">&lt;</button>
+                        <span id="tf-center-label" class="tf-center-label">May</span>
+                        <button id="tf-next" class="tf-arrow" title="Next">&gt;</button>
+                    </div>
+                </div>
+                <div class="custom-date-range hidden" id="custom-date-range">
+                    <input type="text" id="history-from" placeholder="From YYYY-MM-DD" class="date-input">
+                    <input type="text" id="history-to" placeholder="To YYYY-MM-DD" class="date-input">
+                    <button id="custom-date-apply">Apply</button>
+                </div>
+            </section>
+            <div class="txn-table-wrapper history-table">
+                <table class="txn-table" id="history-table">
+                    <thead>
+                        <tr>
+                            <th data-sort="date">Date</th>
+                            <th data-sort="id">ID</th>
+                            <th data-sort="description">Description</th>
+                            <th data-sort="to">To</th>
+                            <th data-sort="from">From</th>
+                            <th data-sort="amount">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-tbody"></tbody>
+                </table>
+            </div>
+            <div class="history-pagination">
+                <button id="history-prev" disabled>Previous</button>
+                <span id="history-page-info"></span>
+                <button id="history-next">Next</button>
+            </div>
+        </section>
+
+        <!-- Accounts View -->
+        <section class="view-section hidden" id="view-accounts">
+            <div class="accounts-layout">
+                <div class="accounts-tree-panel">
+                    <h2 id="accounts-heading" style="cursor:pointer;">Chart of Accounts</h2>
+                    <div id="accounts-tree"></div>
+                </div>
+                <div class="account-detail-panel">
+                    <div id="account-detail-header">
+                        <h2 id="account-detail-title">Select an account</h2>
+                        <div class="detail-mode-toggle" id="detail-mode-toggle">
+                            <button class="mode-btn active" data-mode="balance">Balance</button>
+                            <button class="mode-btn" data-mode="register">Register</button>
+                        </div>
+                    </div>
+                    <div class="account-detail-table-wrapper" id="account-detail-table-wrapper">
+                        <table class="txn-table" id="account-detail-table">
+                            <thead id="detail-thead">
+                                <tr>
+                                    <th>Account</th>
+                                    <th>Balance</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detail-tbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Setup View -->
+        <section class="view-section hidden" id="view-setup">
+            <div class="setup-layout">
+                <div class="setup-sidebar">
+                    <button class="setup-option" data-option="journal">Journal</button>
+                    <button class="setup-option active" data-option="accounts">Accounts</button>
+                    <button class="setup-option" data-option="reports" disabled>Reports</button>
+                    <button class="setup-option" data-option="txn-entry">Transaction Entry</button>
+                    <button class="setup-option" data-option="settings" disabled>Settings</button>
+                </div>
+                <div class="setup-main">
+                    <div class="setup-accounts-view hidden" id="setup-accounts-view">
+                        <div class="setup-accounts-tree-panel">
+                            <h3>Accounts</h3>
+                            <div class="setup-tree-list" id="setup-tree-list">
+                                <div class="setup-tree-item create-new" id="setup-create-new">+ Create New</div>
+                            </div>
+                        </div>
+                        <div class="setup-account-form-panel">
+                            <div id="setup-form-area">
+                                <div class="setup-form-header">
+                                    <span id="setup-account-name-display" class="setup-account-name">Select an account</span>
+                                </div>
+                                <div class="setup-form-body">
+                                    <div class="setup-field">
+                                        <label for="setup-description">Description</label>
+                                        <input type="text" id="setup-description" placeholder="Description">
+                                    </div>
+                                    <div class="setup-field">
+                                        <label for="setup-payees">Payee(s)</label>
+                                        <input type="text" id="setup-payees" placeholder="Comma-separated payee names">
+                                    </div>
+                                    <div class="setup-field">
+                                        <label for="setup-alias">Alias</label>
+                                        <input type="text" id="setup-alias" placeholder="short alias name">
+                                    </div>
+                                    <div class="setup-field">
+                                        <label for="setup-notes">Notes</label>
+                                        <textarea id="setup-notes" placeholder="Notes"></textarea>
+                                    </div>
+                                    <div class="setup-field">
+                                        <label for="setup-related">Related Accounts</label>
+                                        <div class="multi-fuzzy-wrap" id="setup-related-wrap">
+                                            <div class="multi-tags" id="setup-related-tags"></div>
+                                            <input type="text" id="setup-related-input" placeholder="Type to search...">
+                                            <div class="fuzzy-dropdown" id="setup-related-dropdown"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="setup-form-footer">
+                                    <button id="setup-save-btn">Save</button>
+                                    <span id="setup-status"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Setup Journal View (placeholder) -->
+                    <div class="setup-journal-view hidden" id="setup-journal-view">
+                        <p style="color:var(--text-secondary);font-size:0.75rem;padding:1rem;">Journal settings coming soon.</p>
+                    </div>
+                    <!-- Setup Transaction Entry View -->
+                    <div class="setup-txn-entry-view hidden" id="setup-txn-entry-view">
+                        <h3 style="font-size:0.85rem;color:var(--accent);margin-bottom:0.75rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);">Transaction Entry Settings</h3>
+                        <div class="setup-field">
+                            <label>Add or Remove Currency</label>
+                            <div class="currency-selector" id="currency-selector">
+                                <div class="currency-list" id="currency-list"></div>
+                                <div class="currency-add-row">
+                                    <input type="text" id="currency-custom-input" placeholder="3-letter code" maxlength="3" class="currency-code-input">
+                                    <button id="currency-add-btn">Add</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="setup-form-footer">
+                            <button id="setup-settings-save-btn">Save Settings</button>
+                            <span id="setup-settings-status"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- File Browser Modal -->
+    <div class="modal-overlay hidden" id="file-modal">
+        <div class="modal file-browser">
+            <div class="modal-header">
+                <h3>Upload Journal File</h3>
+                <button class="modal-close" id="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); margin-bottom: 1em;">
+                    Select a journal file from your computer. The content is processed entirely in-memory and never saved to the server.
+                </p>
+                <div class="file-upload-bar" style="text-align:center;">
+                    <label class="file-upload-label" id="file-upload-label">
+                        <input type="file" id="file-upload-input" accept=".journal,.hledger,.ledger,.csv" hidden>
+                        <span style="padding:0.8em 2em;">Choose File...</span>
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-cancel" id="modal-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

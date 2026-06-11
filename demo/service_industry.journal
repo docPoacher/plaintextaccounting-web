@@ -1,0 +1,340 @@
+2025-01-02 Stripe Payout
+    Assets:Checking                        $2450.00
+    Income:Payment Platform Payouts       $-2450.00
+
+2025-01-03 AMZN Mktp US*AB12
+    Assets:Checking                              $-34.92
+    Expenses:Office Supplies & Equipment          $34.92
+
+2025-01-03 Amazon.com
+    Assets:Checking                              $-12.49
+    Expenses:Office Supplies & Equipment          $12.49
+
+2025-01-04 SQ *Downtown Coffee
+    Assets:Checking          $-6.75
+    Expenses:Meals            $6.75
+
+2025-01-05 Adobe Creative Cloud
+    Assets:Checking                           $-54.99
+    Expenses:Software & Subscriptions          $54.99
+
+2025-01-06 Uber Trip 4567
+    Assets:Checking         $-18.40
+    Expenses:Travel          $18.40
+
+2025-01-07 Transfer to Savings
+    Assets:Checking        $-500.00
+    Assets:Savings          $500.00
+
+2025-01-07 ACH Transfer from Savings
+    Assets:Checking         $500.00
+    Assets:Savings         $-500.00
+
+2025-01-08 PayPal *Client Payment - Inv #3921
+    Assets:Checking                      $1200.00
+    Income:Client Service Revenue       $-1200.00
+
+2025-01-09 Office Depot #452
+    Assets:Checking                              $-89.33
+    Expenses:Office Supplies & Equipment          $89.33
+
+2025-01-10 AT&T *Bill Payment
+    Assets:Checking                             $-76.21
+    Expenses:Utilities & Communications          $76.21
+
+2025-01-11 AMZN Mktp US*XY99
+    Assets:Checking                              $-45.10
+    Expenses:Office Supplies & Equipment          $45.10
+
+2025-01-12 Starbucks Store 1023
+    Assets:Checking          $-5.95
+    Expenses:Meals            $5.95
+
+2025-01-13 Shell Oil 574839
+    Assets:Checking         $-42.67
+    Expenses:Travel          $42.67
+
+2025-01-14 Client Deposit - Wire
+    Assets:Checking                       $800.00
+    Income:Client Service Revenue        $-800.00
+
+2025-01-15 Dropbox Subscription
+    Assets:Checking                           $-11.99
+    Expenses:Software & Subscriptions          $11.99
+
+2025-01-16 Uber Eats Order #7842
+    Assets:Checking         $-22.50
+    Expenses:Meals           $22.50
+
+2025-01-17 Transfer To Checking
+    Assets:Checking        $-300.00
+    Assets:Savings          $300.00
+
+2025-01-17 Transfer from Savings Acct
+    Assets:Checking         $300.00
+    income:unknown         $-300.00
+
+2025-01-18 Google Workspace Monthly
+    Assets:Checking                           $-12.00
+    Expenses:Software & Subscriptions          $12.00
+
+2025-01-19 AMZN Mktp US*CD34
+    Assets:Checking                              $-27.88
+    Expenses:Office Supplies & Equipment          $27.88
+
+2025-01-20 Freelance Payment - Project Alpha
+    Assets:Checking                       $950.00
+    Income:Client Service Revenue        $-950.00
+
+2025-01-21 Best Buy #112 Electronics
+    Assets:Checking                             $-214.56
+    Expenses:Office Supplies & Equipment         $214.56
+
+2025-01-22 Venmo Transfer
+    Assets:Checking            $-150.00
+    Equity:Owner's Draw         $150.00
+
+2025-01-23 Square Inc Payout
+    Assets:Checking                         $-12.50
+    Income:Payment Platform Payouts          $12.50
+
+2025-01-23 Square Inc Payout
+    Assets:Checking                         $675.00
+    Income:Payment Platform Payouts        $-675.00
+
+2025-01-24 Netflix Subscription
+    Assets:Checking           $-15.49
+    Expenses:Personal          $15.49
+
+2025-01-25 USPS Postage - Stamps
+    Assets:Checking                     $-22.10
+    Expenses:Postage & Shipping          $22.10
+
+2025-01-26 DTE Energy Electric Bill
+    Assets:Checking                            $-134.22
+    Expenses:Utilities & Communications         $134.22
+
+2025-01-27 AMZN Mktp US*LM55
+    Assets:Checking                              $-63.77
+    Expenses:Office Supplies & Equipment          $63.77
+
+2025-01-28 Client Payment - Logo Design
+    Assets:Checking                      $1100.00
+    Income:Client Service Revenue       $-1100.00
+
+2025-01-29 Chevron Gas Station
+    Assets:Checking         $-38.90
+    Expenses:Travel          $38.90
+
+2025-01-30 Zoom.us Monthly
+    Assets:Checking                           $-14.99
+    Expenses:Software & Subscriptions          $14.99
+
+2025-02-01 Stripe Payout - Batch 0201
+    Assets:Checking                        $1980.00
+    Income:Payment Platform Payouts       $-1980.00
+
+2025-02-02 Amazon Marketplace
+    Assets:Checking                              $-19.45
+    Expenses:Office Supplies & Equipment          $19.45
+
+2025-02-03 SQ *Cafe Luna
+    Assets:Checking          $-7.25
+    Expenses:Meals            $7.25
+
+2025-02-04 Adobe Systems Inc
+    Assets:Checking                           $-54.99
+    Expenses:Software & Subscriptions          $54.99
+
+2025-02-05 Uber Trip
+    Assets:Checking         $-16.80
+    Expenses:Travel          $16.80
+
+2025-02-06 Transfer to Savings
+    Assets:Checking        $-400.00
+    Assets:Savings          $400.00
+
+2025-02-06 ACH from Checking Savings Transfer
+    Assets:Checking         $400.00
+    Assets:Savings         $-400.00
+
+2025-02-07 PayPal *Invoice Payment #4782
+    Assets:Checking                      $1400.00
+    Income:Client Service Revenue       $-1400.00
+
+2025-02-08 Office Depot Office Supplies
+    Assets:Checking                              $-45.60
+    Expenses:Office Supplies & Equipment          $45.60
+
+2025-02-09 Verizon Wireless PMT
+    Assets:Checking                             $-82.11
+    Expenses:Utilities & Communications          $82.11
+
+2025-02-10 AMZN Mktp US*PQ78
+    Assets:Checking                              $-39.99
+    Expenses:Office Supplies & Equipment          $39.99
+
+2025-02-11 Starbucks #2341
+    Assets:Checking          $-6.15
+    Expenses:Meals            $6.15
+
+2025-02-12 Shell Oil Company
+    Assets:Checking         $-47.23
+    Expenses:Travel          $47.23
+
+2025-02-13 Client Deposit
+    Assets:Checking                       $600.00
+    Income:Client Service Revenue        $-600.00
+
+2025-02-14 Dropbox Inc
+    Assets:Checking                           $-11.99
+    Expenses:Software & Subscriptions          $11.99
+
+2025-02-15 Uber Eats
+    Assets:Checking         $-19.75
+    Expenses:Meals           $19.75
+
+2025-02-16 Transfer To Checking Acct
+    Assets:Checking        $-250.00
+    Assets:Savings          $250.00
+
+2025-02-16 Transfer from Savings
+    Assets:Checking         $-250.00
+    expenses:unknown         $250.00
+
+2025-02-16 POS Purchase 02/16  ; NEEDS REVIEW - get description from client
+    Assets:Checking                   $-8.99
+    Expenses:Other Operating           $8.99
+
+2025-02-17 Google Workspace
+    Assets:Checking                           $-12.00
+    Expenses:Software & Subscriptions          $12.00
+
+2025-02-18 Amazon Purchase
+    Assets:Checking                              $-23.67
+    Expenses:Office Supplies & Equipment          $23.67
+
+2025-02-19 Freelance Payment
+    Assets:Checking                       $875.00
+    Income:Client Service Revenue        $-875.00
+
+2025-02-20 Best Buy #987
+    Assets:Checking                             $-120.45
+    Expenses:Office Supplies & Equipment         $120.45
+
+2025-02-21 Venmo - Friend Transfer
+    Assets:Checking            $-200.00
+    Equity:Owner's Draw         $200.00
+
+2025-02-22 Square Payout
+    Assets:Checking                         $720.00
+    Income:Payment Platform Payouts        $-720.00
+
+2025-02-23 Spotify Premium
+    Assets:Checking            $-9.99
+    Expenses:Personal           $9.99
+
+2025-02-24 USPS Postage
+    Assets:Checking                     $-18.75
+    Expenses:Postage & Shipping          $18.75
+
+2025-02-25 Consumers Energy Electric
+    Assets:Checking                            $-140.88
+    Expenses:Utilities & Communications         $140.88
+
+2025-02-26 Amazon Marketplace Order
+    Assets:Checking                              $-58.32
+    Expenses:Office Supplies & Equipment          $58.32
+
+2025-02-27 Client Payment - Website Update
+    Assets:Checking                      $1300.00
+    Income:Client Service Revenue       $-1300.00
+
+2025-02-28 Exxon Mobil Gas
+    Assets:Checking         $-41.12
+    Expenses:Travel          $41.12
+
+2025-03-01 Zoom Subscription
+    Assets:Checking                           $-14.99
+    Expenses:Software & Subscriptions          $14.99
+
+2025-03-02 AMZN Mktp US*RT67
+    Assets:Checking                              $-51.20
+    Expenses:Office Supplies & Equipment          $51.20
+
+2025-03-03 SQ *Downtown Coffee
+    Assets:Checking          $-5.50
+    Expenses:Meals            $5.50
+
+2025-03-04 Adobe Creative Cloud
+    Assets:Checking                           $-54.99
+    Expenses:Software & Subscriptions          $54.99
+
+2025-03-05 Uber Trip 03/05
+    Assets:Checking         $-21.30
+    Expenses:Travel          $21.30
+
+2025-03-06 Refund - Overcharge Amazon
+    Assets:Checking                               $12.49
+    Expenses:Office Supplies & Equipment         $-12.49
+
+2025-03-07 Transfer to Savings
+    Assets:Checking        $-350.00
+    Assets:Savings          $350.00
+
+2025-03-07 Savings Transfer In
+    Assets:Checking         $350.00
+    Assets:Savings         $-350.00
+
+2025-03-08 PayPal Client Payment
+    Assets:Checking                       $950.00
+    Income:Client Service Revenue        $-950.00
+
+2025-03-09 Office Depot
+    Assets:Checking                              $-67.80
+    Expenses:Office Supplies & Equipment          $67.80
+
+2025-03-10 AT&T Wireless Bill
+    Assets:Checking                             $-79.45
+    Expenses:Utilities & Communications          $79.45
+
+2025-03-11 Starbucks
+    Assets:Checking          $-7.80
+    Expenses:Meals            $7.80
+
+2025-03-12 Shell Gas
+    Assets:Checking         $-39.95
+    Expenses:Travel          $39.95
+
+2025-03-13 Client Deposit - Project Beta
+    Assets:Checking                       $750.00
+    Income:Client Service Revenue        $-750.00
+
+2025-03-14 Debit Card Purchase  ; NEEDS REVIEW - get description from client
+    Assets:Checking                  $-14.25
+    Expenses:Other Operating          $14.25
+
+2025-03-15 Uber Eats
+    Assets:Checking         $-24.10
+    Expenses:Meals           $24.10
+
+2025-03-16 Google *Workspace
+    Assets:Checking                           $-12.00
+    Expenses:Software & Subscriptions          $12.00
+
+2025-03-17 AMZN Mktp US*GH12
+    Assets:Checking                              $-44.67
+    Expenses:Office Supplies & Equipment          $44.67
+
+2025-03-18 Venmo Transfer
+    Assets:Checking             $-95.00
+    Equity:Owner's Draw          $95.00
+
+2025-03-19 Freelance Payment
+    Assets:Checking                       $820.00
+    Income:Client Service Revenue        $-820.00
+
+2025-03-20 Best Buy Purchase
+    Assets:Checking                              $-89.99
+    Expenses:Office Supplies & Equipment          $89.99
+
